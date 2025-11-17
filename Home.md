@@ -10,6 +10,17 @@ The server is designed with a clear, two-part architecture:
 
 This wiki provides detailed information about the server's design, setup process, and core components.
 
+## Getting Started
+
+-   **New to PCLink?** Start with the [Getting Started](Getting-Started) guide for installation and first-time setup.
+-   **Want to contribute?** Check out the [Contributing](Contributing) guide for development workflow and coding standards.
+-   **Building from source?** See [Building and Development](Building-and-Development) for build instructions.
+-   **Need quick info?** The [Quick Reference](Quick-Reference) has common commands and key concepts.
+
+## Architecture and Components
+
 -   To understand how the different parts of the application fit together, start with the [Server Architecture](Server-Architecture) page.
 -   For instructions on getting the server running, see [Setup and Running](Setup-and-Running).
 -   To dive into the core logic, check out the [Core Services and Configuration](Core-Services-and-Configuration) page.
+-   For a complete list of available endpoints, see the [API Endpoints](API-Endpoints) documentation.
+-   Learn about the web interface on the [Web UI](Web-UI) page.

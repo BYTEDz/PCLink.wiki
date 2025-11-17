@@ -13,12 +13,27 @@ Follow these instructions to get the PCLink server running on your local machine
     If you have the project source, navigate to the root directory.
 
 2.  **Install Dependencies**:
-    The project uses several Python packages. While a `requirements.txt` file is standard, you can infer the dependencies from the source code's import statements. You will need to install the following key packages:
+    The project uses several Python packages. The easiest way to install all dependencies is:
 
     ```bash
-    pip install "fastapi<0.100" uvicorn "pydantic<2" python-multipart "aiofiles>=23.1.0" psutil pynput mss pyperclip getmac pycaw comtypes winsdk packaging requests Pillow cryptography
+    # Install from requirements.txt
+    pip install -r requirements.txt
+
+    # Or install the package in development mode (recommended)
+    pip install -e ".[dev]"
     ```
-    *Note: Some dependencies like `pycaw`, `comtypes`, and `winsdk` are specific to Windows for full functionality.*
+
+    Key dependencies include:
+    - `fastapi>=0.95.0` - Web framework
+    - `uvicorn[standard]>=0.22.0` - ASGI server
+    - `websockets>=12.0` - WebSocket support
+    - `psutil>=5.9.0` - System information
+    - `pynput>=1.7.6` - Input control
+    - `cryptography>=41.0.0` - SSL/TLS support
+    - `requests>=2.31.0` - HTTP client
+    - `pystray>=0.19.0` - System tray integration
+    
+    *Note: Some dependencies like `pywin32` are Windows-specific and will be installed automatically on Windows systems.*
 
 ### Running the Server
 

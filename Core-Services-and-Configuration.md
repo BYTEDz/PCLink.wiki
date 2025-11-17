@@ -38,4 +38,14 @@ The `DeviceManager` is responsible for handling all aspects of paired mobile dev
 -   **`state.py`**: A lightweight module for holding global, in-memory application state, such as the list of currently connected devices.
 -   **`system_tray.py`**: Implements the cross-platform system tray icon and its context menu, allowing for background operation and easy access to key functions like opening the Web UI or shutting down the server.
 -   **`singleton.py`**: A crucial utility that prevents more than one instance of PCLink from running at the same time by using a system-wide lock (a named mutex on Windows and a file lock on Linux/macOS).
--   **`web_auth.py`**: Manages the entire security model for the [Web UI](Web-UI). It handles password hashing (using PBKDF2 with a salt), session token generation, and validation. It is the gatekeeper that determines if the initial setup has been completed.```
+-   **`web_auth.py`**: Manages the entire security model for the [Web UI](Web-UI). It handles password hashing (using PBKDF2 with a salt), session token generation, and validation. It is the gatekeeper that determines if the initial setup has been completed.
+-   **`update_checker.py`**: Checks for new versions of PCLink and notifies users when updates are available.
+-   **`utils.py`**: Contains utility functions for system operations, preflight checks, and platform-specific functionality.
+-   **`validators.py`**: Provides input validation and sanitization to ensure security across all API endpoints.
+-   **`version.py`**: Stores the application version number and metadata.
+-   **`logging.py`**: Configures the logging system for the entire application.
+-   **`constants.py`**: Defines application-wide constants including paths, AUMID (Application User Model ID), and configuration defaults.
+-   **`exceptions.py`**: Custom exception classes used throughout the application.
+-   **`setup_guide.py`**: Handles the first-time setup guide for new users.
+-   **`windows_console.py`**: Windows-specific console utilities and integration.
+-   **`windows_notifier.py`**: Native Windows toast notification support.

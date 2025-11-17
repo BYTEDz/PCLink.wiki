@@ -8,12 +8,17 @@ The project structure is primarily divided into three main parts:
 
 This directory contains the foundational logic and services that orchestrate the entire application. It is independent of the web-serving layers and manages the application's state and lifecycle.
 
--   **`controller.py`**: The central "brain" of the application. The `Controller` class is responsible for starting, stopping, and restarting the Uvicorn server, managing the discovery service, and handling events from the UI or system tray.
+-   **`controller.py`**: The central "brain" of the application. The `Controller` class is responsible for starting, stopping, and restarting the Uvicorn server, managing the discovery service, and handling events from the system tray.
 -   **`config.py`**: Manages all persistent application settings. It reads from and writes to a `config.json` file, providing a simple way to manage settings like the server port and auto-start preferences.
 -   **`device_manager.py`**: Handles the registration, approval, and storage of paired mobile devices using an SQLite database (`devices.db`).
 -   **`web_auth.py`**: Manages the authentication flow for the [Web UI](Web-UI), including first-time password setup, session validation, and password hashing.
 -   **`system_tray.py`**: Provides cross-platform system tray icon integration, allowing users to control the server from the OS tray.
 -   **`singleton.py`**: Ensures that only one instance of the PCLink server can run at a time on a given machine.
+-   **`state.py`**: Manages global application state, including connected devices and server status.
+-   **`update_checker.py`**: Handles automatic update checking and notifications.
+-   **`utils.py`**: General utility functions used throughout the application.
+-   **`validators.py`**: Input validation and sanitization functions.
+-   **`version.py`**: Application version information and metadata.
 
 ### `src/pclink/api_server/`
 
@@ -36,7 +41,9 @@ This directory contains the simple, standalone web interface used for server set
     -   `app.js` & `auth.js`: The client-side JavaScript that handles all interactions, from making API calls to managing the WebSocket connection for real-time updates.
     -   `style.css`: The stylesheet for the web interface.
 
-### Entry Point
+### Entry Points
 
--   **`main.py`**: The main entry point for the application. It handles command-line arguments (like `--startup`), ensures only a single instance is running, and initializes and runs the `HeadlessApp`.
+-   **`__main__.py`**: Module entry point for running PCLink as a Python module (`python -m pclink`).
+-   **`main.py`**: The main entry point for the application. It handles command-line arguments (like `--startup`, `--no-browser`), ensures only a single instance is running, and initializes the application in either headless or web mode.
+-   **`headless.py`**: Contains the `HeadlessApp` class for running PCLink in background/headless mode with system tray integration.
 -   **`launcher.py`**: A wrapper script primarily used for standalone (frozen) builds created with tools like PyInstaller. It sets up the environment, handles Windows-specific configurations like DPI awareness and firewall rules, and then calls the main entry point.
