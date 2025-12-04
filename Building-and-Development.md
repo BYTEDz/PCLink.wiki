@@ -60,14 +60,26 @@ python scripts/build.py
 ### Build Options
 
 ```bash
+# Portable archive (one-dir build)
+python scripts/build.py --format portable
+
+# Single executable file
+python scripts/build.py --format onefile
+
+# Windows installer (Windows only)
+python scripts/build.py --format installer
+
+# Linux packages (.deb and .rpm)
+python scripts/build.py --format nfpm
+
+# Python wheel distribution
+python scripts/build.py --format wheel
+
 # Debug build with console output
 python scripts/build.py --debug
 
-# Skip cleaning build artifacts
-python scripts/build.py --no-clean
-
-# Use Nuitka instead of PyInstaller
-python scripts/build.py --builder nuitka
+# Clean build artifacts first
+python scripts/build.py --clean
 ```
 
 ### Development Build (Wheel)
@@ -134,8 +146,9 @@ The release script will:
 ### Linux
 
 - **NFPM** is used for creating `.deb` and `.rpm` packages
-- Build Linux packages with: `python scripts/build_nfpm.py`
+- Build Linux packages with: `python scripts/build.py --format nfpm`
 - Desktop integration files are included (`xyz.bytedz.PCLink.desktop`)
+- Systemd user service integration for auto-start
 
 ### macOS
 
@@ -144,9 +157,9 @@ The release script will:
 
 ## Build Tools
 
-### PyInstaller (Primary)
+### PyInstaller
 
-PCLink uses PyInstaller to create standalone executables. The build configuration is in `scripts/build.py`.
+PCLink uses PyInstaller to create standalone executables for all platforms. The build configuration is in `scripts/build.py`.
 
 Key features:
 - Single-file executable option
@@ -154,13 +167,23 @@ Key features:
 - Icon and resource embedding
 - Platform-specific optimizations
 
-### Nuitka (Alternative)
+### NFPM (Linux Packages)
 
-Nuitka can be used as an alternative builder for potentially better performance:
+For Linux distributions, PCLink uses NFPM (a modern Go-based package builder) to create both `.deb` and `.rpm` packages.
+
+The NFPM build process:
+1. Creates a Python wheel from source
+2. Stages files in `build/nfpm/staging/`
+3. Generates maintainer scripts (postinst, prerm, postrm)
+4. Packages everything using `nfpm.yaml` configuration
+
+Build Linux packages with:
 
 ```bash
-python scripts/build.py --builder nuitka
+python scripts/build.py --format nfpm
 ```
+
+This creates both DEB and RPM packages in the `releases/` directory.
 
 ## Troubleshooting
 

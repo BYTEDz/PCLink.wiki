@@ -101,20 +101,26 @@ mypy src
 ### Building
 
 ```bash
-# Production build
-python scripts/build.py
+# Portable archive (one-dir build)
+python scripts/build.py --format portable
 
-# Debug build
+# Single executable file
+python scripts/build.py --format onefile
+
+# Windows installer
+python scripts/build.py --format installer
+
+# Linux packages (.deb and .rpm)
+python scripts/build.py --format nfpm
+
+# Python wheel distribution
+python scripts/build.py --format wheel
+
+# Debug build with console output
 python scripts/build.py --debug
 
-# Skip cleaning artifacts
-python scripts/build.py --no-clean
-
-# Use Nuitka instead of PyInstaller
-python scripts/build.py --builder nuitka
-
-# Build Linux packages
-python scripts/build_nfpm.py
+# Clean build artifacts first
+python scripts/build.py --clean
 
 # Create release
 python scripts/release.py --version 1.2.0
