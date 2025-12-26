@@ -33,7 +33,21 @@ Follow these instructions to get the PCLink server running on your local machine
     - `requests>=2.31.0` - HTTP client
     - `pystray>=0.19.0` - System tray integration
     
-    *Note: Some dependencies like `pywin32` are Windows-specific and will be installed automatically on Windows systems.*
+    *Note: Some dependencies like `pywin32` are Windows-specific and will be installed automatically on Windows systems. On Linux, `PyGObject` is required for native tray support.*
+
+### System Dependencies (Linux)
+
+Before installing Python dependencies, you may need these system packages:
+
+**Ubuntu/Debian:**
+```bash
+sudo apt install python3-gi gir1.2-appindicator3-0.1 libayatana-appindicator3-0.1 wl-clipboard gnome-screenshot
+```
+
+**Fedora/RHEL:**
+```bash
+sudo dnf install python3-gobject libayatana-appindicator-gtk3 wl-clipboard gnome-screenshot
+```
 
 ### Running the Server
 

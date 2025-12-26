@@ -30,8 +30,8 @@ sudo apt-get install -f
 # Download the .rpm package
 wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink-X.X.X-1.x86_64.rpm
 
-# Install
-sudo rpm -i pclink-X.X.X-1.x86_64.rpm
+# Install (dnf is recommended over rpm to handle dependencies automatically)
+sudo dnf install ./pclink-X.X.X-1.x86_64.rpm
 ```
 
 ### Option 2: Install from PyPI
@@ -162,6 +162,12 @@ C:\Users\<username>\AppData\Local\PCLink\
 ```
 ~/Library/Application Support/PCLink/
 ```
+
+### Linux specific notes
+
+- **GNOME Desktop**: GNOME does not support system tray icons out of the box. Install the [AppIndicator and KStatusNotifierItem Support](https://extensions.gnome.org/extension/615/appindicator-support/) extension to see the PCLink tray icon.
+- **Wayland**: PCLink supports screenshots and clipboard on Wayland via `gnome-screenshot` and `wl-clipboard`. These are automatically installed by the Fedora RPM.
+- **X11**: For full remote mouse and keyboard control on Linux, an X11-based session (like Cinnamon, XFCE, or GNOME on Xorg) is currently recommended.
 
 Files include:
 - `config.json` - Server settings

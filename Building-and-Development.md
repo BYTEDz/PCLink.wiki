@@ -183,11 +183,15 @@ Build Linux packages with:
 python scripts/build.py --format nfpm
 ```
 
-This creates both DEB and RPM packages in the `releases/` directory.
+This creates both DEB and RPM packages in the `releases/` directory. The RPM build includes smart dependency handling for Fedora and other RPM-based systems.
 
 ## Troubleshooting
 
 ### Common Issues
+
+**"Python.h: No such file or directory" during installation:**
+- **Fedora**: `sudo dnf install python3-devel gcc`
+- **Ubuntu**: `sudo apt install python3-dev gcc`
 
 **Import errors during build:**
 - Ensure all dependencies are installed: `pip install -e ".[dev]"`

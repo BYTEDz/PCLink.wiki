@@ -1,6 +1,4 @@
-# Welcome to the PCLink Server Wiki
-
-PCLink Server is a powerful, cross-platform Python application that allows you to securely control and manage your computer remotely. It acts as the backbone for the PCLink ecosystem, serving requests from companion mobile applications.
+PCLink Server is a powerful, cross-platform Python application that allows you to securely control and manage your computer remotely (Windows and Linux). It acts as the backbone for the PCLink ecosystem, serving requests from companion mobile applications.
 
 The server is designed with a clear, two-part architecture:
 

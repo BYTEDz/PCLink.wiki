@@ -113,6 +113,9 @@ python scripts/build.py --format installer
 # Linux packages (.deb and .rpm)
 python scripts/build.py --format nfpm
 
+# Install Fedora RPM
+sudo dnf install ./pclink-*.rpm
+
 # Python wheel distribution
 python scripts/build.py --format wheel
 
