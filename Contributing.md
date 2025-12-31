@@ -294,7 +294,7 @@ We follow **Semantic Versioning** (SemVer):
 ### Medium Priority
 
 - UI/UX improvements
-- Plugin architecture
+- Extension system
 - Additional language translations
 - Documentation improvements
 

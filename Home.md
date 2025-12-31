@@ -22,3 +22,4 @@ This wiki provides detailed information about the server's design, setup process
 -   To dive into the core logic, check out the [Core Services and Configuration](Core-Services-and-Configuration) page.
 -   For a complete list of available endpoints, see the [API Endpoints](API-Endpoints) documentation.
 -   Learn about the web interface on the [Web UI](Web-UI) page.
+-   **Extensibility**: Create your own features using the [Extension Development](Extension-Development) system.

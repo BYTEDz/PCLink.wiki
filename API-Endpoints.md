@@ -86,3 +86,15 @@ These endpoints are defined at the root of the API and handle core functionality
 -   `POST /utils/command`: Executes a shell command in a "fire-and-forget" manner, useful for launching GUI applications.
 -   `GET /utils/clipboard` & `POST /utils/clipboard`: Gets or sets the system's clipboard content.
 -   `GET /utils/screenshot`: Captures a screenshot of the primary monitor and returns it as a PNG image.
+
+### Extension Manager (`extension_router.py`)
+
+-   **Purpose**: Manage and interact with PCLink extensions.
+-   `GET /api/extensions`: Returns a list of all installed extensions and their status.
+-   `POST /api/extensions/install`: Installs a new extension from an uploaded ZIP file.
+-   `DELETE /api/extensions/{id}`: Uninstalls an extension.
+-   `POST /api/extensions/{id}/toggle`: Enables or disables an extension.
+-   `GET /api/extensions/{id}/logs`: Retrieves the recent logs for a specific extension.
+-   `GET /extensions/{id}/ui/*`: Serves the Web UI for a specific extension.
+-   `GET /extensions/{id}/static/*`: Serves static assets for a specific extension.
+-   `ANY /extensions/{id}/api/*`: Routes API requests to an extension's internal router.

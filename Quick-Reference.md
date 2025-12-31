@@ -15,10 +15,12 @@ src/pclink/
 │   ├── process_manager.py              # Process control
 │   ├── applications_router.py          # App discovery & launch
 │   ├── macro_router.py                 # Macro execution
+│   ├── extension_router.py             # Extension routing
 │   └── terminal.py                     # Shell access
 ├── core/                               # Business logic
 │   ├── controller.py                   # Main orchestrator
 │   ├── state.py                        # Global state management
+│   ├── extension_manager.py            # Extension orchestration
 │   ├── device_manager.py               # Connection tracking
 │   ├── constants.py                    # App configuration
 │   ├── system_tray.py                  # System tray integration
@@ -166,6 +168,7 @@ python scripts/release.py --version 1.2.0
 - **`utils_router.py`** → Clipboard, screenshots
 - **`file_browser.py`** → File system operations
 - **`process_manager.py`** → Process management
+- **`extension_router.py`** → Extension management
 - **`terminal.py`** → WebSocket terminal access
 
 ### Authentication
@@ -236,6 +239,7 @@ Configuration persistence:
 - [API Endpoints](API-Endpoints) - Complete API reference
 - [Setup and Running](Setup-and-Running) - Installation guide
 - [Building and Development](Building-and-Development) - Build instructions
+- [Extension Development](Extension-Development) - Create custom features
 - [Contributing](Contributing) - Contribution guidelines
 
 ## Tips
