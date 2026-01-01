@@ -34,6 +34,16 @@ wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink-X.X.X-1.x8
 sudo dnf install ./pclink-X.X.X-1.x86_64.rpm
 ```
 
+#### ⚠️ Upgrading from v2.3.0 or earlier (Linux Only)
+If you have PCLink v2.3.0 or earlier installed, you **must** uninstall it before upgrading due to changes in the packaging system:
+
+```bash
+# Download and run the force purge script
+wget https://raw.githubusercontent.com/BYTEDz/PCLink/main/force-purge-pclink.sh
+chmod +x force-purge-pclink.sh
+sudo ./force-purge-pclink.sh
+```
+
 ### Option 2: Install from PyPI
 
 ```bash
@@ -222,6 +232,21 @@ If port 38080 is already in use:
 2. Change the server port to another value (e.g., 38081)
 3. Restart the server
 4. Update mobile app connection settings
+
+### 🛡️ Extensions Safe Mode
+
+PCLink includes a crash recovery system called **Safe Mode**. If the server crashes during startup three times in a row (usually due to a buggy extension), it will automatically disable the extension system to allow the server to start successfully.
+
+**Signs of Safe Mode:**
+*   You see the message `"Safe Mode Active: Extensions disabled due to repeated crashes"` in the logs.
+*   The "Extensions" screen in the mobile app shows the system as disabled.
+
+**How to Reset Safe Mode:**
+1.  Identify and remove the problematic extension from the `extensions/` folder.
+2.  Go to the PCLink Web UI → **Settings**.
+3.  Re-enable the **Enable extension system** toggle.
+4.  Restart the PCLink server.
+5.  If the server starts successfully and doesn't crash, the crash counter will reset automatically.
 
 ## Next Steps
 

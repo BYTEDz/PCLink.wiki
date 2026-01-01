@@ -22,6 +22,44 @@ my-extension/
 
 ---
 
+## 📚 Available Libraries
+
+PCLink ships with the following libraries. **You do NOT need to bundle these in your `lib/` folder** - just import them directly.
+
+### Core Libraries (All Platforms)
+
+| Library | Version | Use Case |
+|---------|---------|----------|
+| `fastapi` | ≥0.95.0 | API routing (used via `self.router`) |
+| `pydantic` | ≥2.0 | Data validation and serialization |
+| `websockets` | ≥12.0 | WebSocket connections |
+| `psutil` | ≥5.9.0 | System info (CPU, memory, disk, processes) |
+| `pyperclip` | ≥1.8.2 | Clipboard read/write |
+| `mss` | ≥9.0.0 | Fast screenshot capture |
+| `keyboard` | ≥0.13.5 | Keyboard input and hotkeys |
+| `requests` | ≥2.31.0 | HTTP client for external APIs |
+| `cryptography` | ≥41.0.0 | Encryption, hashing, certificates |
+| `pyautogui` | ≥0.9.54 | Mouse/keyboard automation |
+| `pynput` | ≥1.7.6 | Input monitoring |
+| `PyYAML` | ≥6.0.0 | YAML parsing |
+| `qrcode` | ≥7.3 | QR code generation |
+| `aiofiles` | ≥23.0.0 | Async file operations |
+| `Pillow` | ≥9.0.0 | Image processing |
+| `python-multipart` | ≥0.0.9 | File upload handling |
+
+### Windows-Only Libraries
+
+| Library | Version | Use Case |
+|---------|---------|----------|
+| `pycaw` | ≥20230330 | Audio session/volume control |
+| `pywin32` | ≥306 | Windows API access |
+| `comtypes` | ≥1.2.0 | COM interface for Windows |
+| `winsdk` | ≥1.0.0b9 | Windows SDK bindings (notifications, etc.) |
+
+> ⚠️ **Important**: Only bundle libraries in `lib/` that are **not** listed above. Bundling duplicates can cause import conflicts.
+
+---
+
 ## 🚀 Step 1: The Manifest (`extension.yaml`)
 Define your extension's identity and requirements.
 
@@ -137,5 +175,31 @@ body {
 
 ---
 
-## 🛡️ Security
-Extensions requesting dangerous permissions (like `system.exec`) will be **disabled by default** upon installation. Users must manually review and "Approve" them from the mobile app.
+## 🛡️ Security & Trust Model
+
+### How It Works
+PCLink extensions run **in-process** with the server. This gives them full access to Python's capabilities, which means:
+
+- ✅ **High performance** - No IPC overhead
+- ✅ **Full API access** - Use any Python library
+- ⚠️ **Full trust required** - Extensions can do anything the server can
+
+### Permission System
+The `permissions` field in `extension.yaml` serves as a **declaration of intent**. Extensions requesting dangerous permissions are handled specially:
+
+| Permission | Risk Level | Behavior |
+|------------|------------|----------|
+| `storage`, `audio`, `theme.read` | 🟢 Safe | Auto-enabled on install |
+| `system.exec`, `filesystem.write`, `input.inject` | 🔴 Dangerous | **Disabled by default**, requires user approval |
+
+### For Users
+- **Only install extensions from authors you trust**
+- Extensions from the official PCLink marketplace are reviewed for safety
+- Third-party extensions are the user's responsibility
+- If PCLink crashes repeatedly on startup, it will enter **Safe Mode** and disable all extensions
+
+### For Developers
+- **Declare all permissions honestly** - users will see them before installing
+- **Never collect data** beyond what's needed for functionality
+- **Use HTTPS** for any external network requests
+- **Validate all input** from API endpoints
