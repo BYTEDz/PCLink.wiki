@@ -1,96 +1,63 @@
 # 🔌 PCLink Extension Development Guide
 
-PClink Extensions allow you to add new features to the ecosystem without modifying the core server. They can expose REST APIs, serve Web UIs to the mobile app, and interact with the host system.
+PCLink Extensions allow you to extend the engine's capabilities without modifying the core server. They can expose REST APIs, serve Web UIs to the mobile client, and interface directly with host system hardware.
 
 ---
 
-## 🏗️ Core Architecture
-Each extension is a self-contained directory that lives in the `extensions/` folder. At a minimum, every extension requires two files:
-1.  **`extension.yaml`**: The manifest (metadata).
-2.  **`extension.py`**: The Python logic.
+## 🏗️ Technical Architecture
 
-### Folder Structure
+Each extension is a self-contained module residing in the `extensions/` directory.
+
+### Structural Requirements
 ```text
 my-extension/
-├── extension.yaml       # Metadata & Config
-├── extension.py         # Entry point (Python)
-├── templates/           # Web UI files (HTML)
+├── extension.yaml       # Manifest (Identity, Permissions, Categories)
+├── extension.py         # Entry point (Python logic)
+├── templates/           # Web UI Layer (HTML)
 │   └── index.html
-├── static/              # Assets (JS, CSS, Images)
-└── lib/                 # Bundled Python dependencies
+├── static/              # Persistent Assets (JS, CSS, SVGs)
+└── lib/                 # Isolated Python dependencies
 ```
 
 ---
 
-## 📚 Available Libraries
+## 🚀 The Manifest (`extension.yaml`)
 
-PCLink ships with the following libraries. **You do NOT need to bundle these in your `lib/` folder** - just import them directly.
-
-### Core Libraries (All Platforms)
-
-| Library | Version | Use Case |
-|---------|---------|----------|
-| `fastapi` | ≥0.95.0 | API routing (used via `self.router`) |
-| `pydantic` | ≥2.0 | Data validation and serialization |
-| `websockets` | ≥12.0 | WebSocket connections |
-| `psutil` | ≥5.9.0 | System info (CPU, memory, disk, processes) |
-| `pyperclip` | ≥1.8.2 | Clipboard read/write |
-| `mss` | ≥9.0.0 | Fast screenshot capture |
-| `keyboard` | ≥0.13.5 | Keyboard input and hotkeys |
-| `requests` | ≥2.31.0 | HTTP client for external APIs |
-| `cryptography` | ≥41.0.0 | Encryption, hashing, certificates |
-| `pyautogui` | ≥0.9.54 | Mouse/keyboard automation |
-| `pynput` | ≥1.7.6 | Input monitoring |
-| `PyYAML` | ≥6.0.0 | YAML parsing |
-| `qrcode` | ≥7.3 | QR code generation |
-| `aiofiles` | ≥23.0.0 | Async file operations |
-| `Pillow` | ≥9.0.0 | Image processing |
-| `python-multipart` | ≥0.0.9 | File upload handling |
-
-### Windows-Only Libraries
-
-| Library | Version | Use Case |
-|---------|---------|----------|
-| `pycaw` | ≥20230330 | Audio session/volume control |
-| `pywin32` | ≥306 | Windows API access |
-| `comtypes` | ≥1.2.0 | COM interface for Windows |
-| `winsdk` | ≥1.0.0b9 | Windows SDK bindings (notifications, etc.) |
-
-> ⚠️ **Important**: Only bundle libraries in `lib/` that are **not** listed above. Bundling duplicates can cause import conflicts.
-
----
-
-## 🚀 Step 1: The Manifest (`extension.yaml`)
-Define your extension's identity and requirements.
+The manifest defines the extension's lifecycle, security requirements, and classification.
 
 ```yaml
-name: quick-notes              # Unique ID (kebab-case)
-display_name: "Quick Notes"     # Human readable name
-version: "1.0.0"               # Semantic version
-author: "PCLink Team"          # Your Name/Organization
-description: "Briefly explain what this does."
-entry_point: "extension.py"    # Entry Python file
-ui_entry: "templates/index.html" # Entry point for Web UI
-pclink_version: ">=3.1.0"      # Minimum PCLink server version
-icon: "icon.png"               # Optional: Path to custom icon
-supported_platforms:           # OS Compatibility
+name: network-guard              # Internal ID (unique, kebab-case)
+display_name: "Network Guard"    # User-facing label
+version: "1.0.0"                 # Extension version
+author: "PCLink Team"            # Developer attribution
+description: "Real-time firewall and monitor."
+category: "Security"             # Classification (Security, Utility, Media, etc.)
+min_server_version: "3.2.0"      # Minimum PCLink Server required
+entry_point: "extension.py"      # Main Python logic file
+ui_entry: "templates/index.html" # Web UI entry point
+icon: "icon.svg"                 # Extension icon
+theme_aware_icon: true           # Tint monochrome SVGs with app primary color
+supported_platforms:             # Runtime compatibility
   - windows
   - linux
   - macos
-permissions:                   # Requested capabilities
-  - storage
+permissions:                     # Declared capabilities
+  - system
 ```
 
-### Supported Platforms
-The `supported_platforms` field is crucial. It tells the PCLink app where your extension can run.
-- `windows`: Desktop Windows (Default)
-- `linux`: Desktop Linux (Ubuntu, Fedora, etc.)
-- `macos`: Apple macOS
+### Classification Categories
+Available categories for the Marketplace:
+- `Utility`: General tools and system helpers.
+- `Media`: Audio, video, and streaming controls.
+- `Security`: Firewalls, monitors, and protection.
+- `Productivity`: Note-taking, clipboards, and workflow tools.
+- `Developer`: Git integration, script runners, and debuggers.
 
 ---
 
-## 🐍 Step 2: Python Logic (`extension.py`)
-Your extension must define a class named `Extension` inheriting from `ExtensionBase`.
+## 🐍 Python Implementation (`extension.py`)
+
+Extensions must subclass `ExtensionBase`. PCLink provides a `router` and a `context` for system interaction.
 
 ```python
 from fastapi import APIRouter
@@ -102,31 +69,35 @@ from pclink.core.extension_context import ExtensionContext
 class Extension(ExtensionBase):
     def __init__(self, metadata: ExtensionMetadata, extension_path: Path, config: Dict, context: ExtensionContext):
         super().__init__(metadata, extension_path, config, context)
-        # Use self.router to define API endpoints
         self.setup_routes()
 
     def setup_routes(self):
+        """Standard FastAPI routing via self.router"""
         @self.router.get("/status")
         async def get_status():
-            return {"status": "running", "platform": self.context.platform}
+            return {
+                "status": "online",
+                "engine": "PCLink v" + self.context.pclink_version
+            }
 
     def initialize(self) -> bool:
-        """Called by PCLink when the extension is loaded."""
-        self.logger.info(f"{self.metadata.display_name} is active!")
+        """Lifecycle hook: Called when the extension is activated."""
+        self.logger.info(f"Extension {self.metadata.name} live.")
         return True
 
     def cleanup(self):
-        """Called when PCLink shuts down or extension is disabled."""
-        self.logger.info("Cleaning up resources...")
+        """Lifecycle hook: Called during shutdown or deactivation."""
+        self.logger.info("Releasing hardware locks...")
 ```
 
 ---
 
-## 🎨 Step 3: Web UI & Theming
-PCLink extensions use a **Shared Theme SDK** to ensure a native look and feel that matches the mobile app.
+## 🎨 Web UI & Premium Theming
 
-### 1. Include the SDK
-In your `index.html` (inside `templates/`), always include the theme script at the top of your `<head>`:
+PCLink provides a **Theme Sync SDK (v2.0)** that automatically synchronizes the extension's look and feel with the mobile app.
+
+### Integration
+Include the SDK in your `<head>`. It handles typography, core colors, and base component styling automatically.
 
 ```html
 <head>
@@ -134,72 +105,40 @@ In your `index.html` (inside `templates/`), always include the theme script at t
 </head>
 ```
 
-### 2. Use Theme Variables
-The SDK automatically injects CSS variables into your page. Use them instead of hardcoded colors:
+### Provided CSS Tokens
+The SDK injects the following tokens into the runtime environment:
 
-| CSS Variable | Purpose |
+| Token | Use Case |
 | :--- | :--- |
-| `--bg` | Main background color |
-| `--surface` | Color for cards/containers |
-| `--primary` | Main accent/brand color |
-| `--on-primary` | Readable text color on primary background |
-| `--text` | Primary text color |
-| `--text-muted` | Secondary/dimmed text |
-| `--card-shadow` | Adaptive shadow (differs between light/dark) |
-| `--card-border` | Subtle border for containers |
+| `var(--bg)` | App background |
+| `var(--surface)` | Card and container background |
+| `var(--primary)` | Brand accent color |
+| `var(--primary-muted)` | Low-opacity accent for subtle hovers |
+| `var(--radius)` | Global corner roundness (User-customizable) |
+| `var(--success)` | Semantic green for safe operations |
+| `var(--error)` | Semantic red for destructive actions |
+| `var(--card-shadow)` | Adaptive depth shadow |
 
-**Modern CSS Example:**
-```css
-body {
-    background: var(--bg);
-    color: var(--text);
-}
-
-.card {
-    background: var(--surface);
-    border: var(--card-border);
-    box-shadow: var(--card-shadow);
-}
-```
+### Native-Like Components
+The SDK applies standard PCLink styling to native HTML elements:
+- **`<body>`**: Inherits correct background, text colors, and font stack.
+- **`<button>`**: Styled as a premium PCLink button with scale effects on tap.
+- **`.card`**: Use this class for standard glassmorphism containers.
 
 ---
 
-## 📦 Packaging & Testing
-1.  **Zip it**: Compress your extension folder. The `extension.yaml` must be at the root of the zip.
-2.  **Dev Mode**: Point PCLink to your source code using an environment variable for live development:
-    ```powershell
-    $env:PCLINK_EXTENSIONS_PATH = "C:\Dev\MyExtensions"
-    pclink
-    ```
-3.  **Logs**: Real-time logs are available in the PCLink Mobile App under **Extension Info > Logs**.
+## 📚 Core Engine Libraries
+
+The following libraries are built into the PCLink binary and do not need to be bundled:
+
+- **Routing**: `fastapi`, `pydantic`, `websockets`
+- **System**: `psutil`, `pyperclip`, `mss`, `keyboard`, `pyautogui`
+- **Utilities**: `requests`, `cryptography`, `PyYAML`, `qrcode`, `Pillow`
+- **Windows Only**: `pycaw`, `pywin32`, `comtypes`, `winsdk`
 
 ---
 
-## 🛡️ Security & Trust Model
-
-### How It Works
-PCLink extensions run **in-process** with the server. This gives them full access to Python's capabilities, which means:
-
-- ✅ **High performance** - No IPC overhead
-- ✅ **Full API access** - Use any Python library
-- ⚠️ **Full trust required** - Extensions can do anything the server can
-
-### Permission System
-The `permissions` field in `extension.yaml` serves as a **declaration of intent**. Extensions requesting dangerous permissions are handled specially:
-
-| Permission | Risk Level | Behavior |
-|------------|------------|----------|
-| `storage`, `audio`, `theme.read` | 🟢 Safe | Auto-enabled on install |
-| `system.exec`, `filesystem.write`, `input.inject` | 🔴 Dangerous | **Disabled by default**, requires user approval |
-
-### For Users
-- **Only install extensions from authors you trust**
-- Extensions from the official PCLink marketplace are reviewed for safety
-- Third-party extensions are the user's responsibility
-- If PCLink crashes repeatedly on startup, it will enter **Safe Mode** and disable all extensions
-
-### For Developers
-- **Declare all permissions honestly** - users will see them before installing
-- **Never collect data** beyond what's needed for functionality
-- **Use HTTPS** for any external network requests
-- **Validate all input** from API endpoints
+## 📦 Distribution & Testing
+1. **Packaging**: Zip the extension folder. Ensure `extension.yaml` is at the root.
+2. **Development**: Use `$env:PCLINK_EXTENSIONS_PATH` to point the server to your source directory for hot-reloading.
+3. **Validation**: Use the Mobile App's **Extension Console** to view real-time Python output and error traces.

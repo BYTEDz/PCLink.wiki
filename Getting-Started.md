@@ -13,7 +13,7 @@ Download the latest release for your platform from the [releases page](https://g
 - Run the installer and follow the setup wizard
 - PCLink will be added to your Start Menu
 
-**Linux (Debian/Ubuntu):**
+**Linux (Debian/Ubuntu/Mint):**
 ```bash
 # Download the .deb package
 wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink_X.X.X_amd64.deb
@@ -21,18 +21,38 @@ wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink_X.X.X_amd6
 # Install
 sudo dpkg -i pclink_X.X.X_amd64.deb
 
-# Install dependencies if needed
+# If you see "dependency problems", run this to fix them:
 sudo apt-get install -f
 ```
 
-**Linux (Fedora/RHEL):**
+**Linux (Fedora/RHEL/CentOS):**
 ```bash
 # Download the .rpm package
 wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink-X.X.X-1.x86_64.rpm
 
-# Install (dnf is recommended over rpm to handle dependencies automatically)
+# Install (Recommended: Automatically handles dependencies)
 sudo dnf install ./pclink-X.X.X-1.x86_64.rpm
 ```
+
+#### 📦 Managing RPM Packages (Fedora)
+
+**Updating or Reinstalling:**
+If you try to install the *same* version again, `dnf install` will do nothing. Use one of these methods instead:
+
+1.  **Reinstall (Recommended):**
+    ```bash
+    sudo dnf reinstall ./pclink-X.X.X-1.x86_64.rpm
+    ```
+
+2.  **Force Update (Offline/No-Deps):**
+    If you have internet issues or just want to overwrite the package immediately:
+    ```bash
+    sudo rpm -Uvh --replacepkgs ./pclink-X.X.X-1.x86_64.rpm
+    ```
+
+**Troubleshooting:**
+*   **Infinite Loading in GUI:** If you double-click the RPM file and the Software Center hangs indefinitely, it is likely waiting for a repository metadata refresh that is failing due to a slow or broken internet connection. **Solution:** Use the terminal commands above.
+*   **"Bad Interpreter" error:** Ensure you are using PCLink v3.1.0+, which fixes compatibility issues with script line endings.
 
 #### ⚠️ Upgrading from v2.3.0 or earlier (Linux Only)
 If you have PCLink v2.3.0 or earlier installed, you **must** uninstall it before upgrading due to changes in the packaging system:
