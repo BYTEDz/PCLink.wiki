@@ -244,6 +244,15 @@ Self-signed certificates will trigger browser warnings. This is normal for local
 
 For production use, consider using a proper certificate.
 
+### 🛡️ Security & Antivirus alerts
+
+Because PCLink includes powerful features like remote shell access, mouse/keyboard simulation, and a dynamic extension system, it can occasionally be flagged by **Heuristic** (AI-based) Antivirus scanners (e.g., `Wacatac.B!ml` in Windows Defender).
+
+**These are False Positives.** PCLink is fully Open Source and contains no malicious code. To resolve this:
+1. **Use the Installer:** We recommend the `.exe` installer (InnoSetup) over the raw one-file executable, as it is much less prone to false flags.
+2. **Allow-list:** If your AV blocks the app, you can manually add the `PCLink.exe` file to your Antivirus exclusion list.
+3. **Verify:** Check the latest release's VirusTotal scan result (accessible via the badge in our main README).
+
 ### Port Already in Use
 
 If port 38080 is already in use:
