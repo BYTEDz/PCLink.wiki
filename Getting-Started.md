@@ -9,11 +9,13 @@ This guide will help you get started with PCLink, whether you're installing it f
 Download the latest release for your platform from the [releases page](https://github.com/BYTEDz/PCLink/releases):
 
 **Windows:**
+
 - Download `PCLink-X.X.X-windows-x86_64-installer.exe`
 - Run the installer and follow the setup wizard
 - PCLink will be added to your Start Menu
 
 **Linux (Debian/Ubuntu/Mint):**
+
 ```bash
 # Download the .deb package
 wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink_X.X.X_amd64.deb
@@ -26,6 +28,7 @@ sudo apt-get install -f
 ```
 
 **Linux (Fedora/RHEL/CentOS):**
+
 ```bash
 # Download the .rpm package
 wget https://github.com/BYTEDz/PCLink/releases/download/vX.X.X/pclink-X.X.X-1.x86_64.rpm
@@ -37,9 +40,10 @@ sudo dnf install ./pclink-X.X.X-1.x86_64.rpm
 #### 📦 Managing RPM Packages (Fedora)
 
 **Updating or Reinstalling:**
-If you try to install the *same* version again, `dnf install` will do nothing. Use one of these methods instead:
+If you try to install the _same_ version again, `dnf install` will do nothing. Use one of these methods instead:
 
 1.  **Reinstall (Recommended):**
+
     ```bash
     sudo dnf reinstall ./pclink-X.X.X-1.x86_64.rpm
     ```
@@ -51,10 +55,12 @@ If you try to install the *same* version again, `dnf install` will do nothing. U
     ```
 
 **Troubleshooting:**
-*   **Infinite Loading in GUI:** If you double-click the RPM file and the Software Center hangs indefinitely, it is likely waiting for a repository metadata refresh that is failing due to a slow or broken internet connection. **Solution:** Use the terminal commands above.
-*   **"Bad Interpreter" error:** Ensure you are using PCLink v3.1.0+, which fixes compatibility issues with script line endings.
+
+- **Infinite Loading in GUI:** If you double-click the RPM file and the Software Center hangs indefinitely, it is likely waiting for a repository metadata refresh that is failing due to a slow or broken internet connection. **Solution:** Use the terminal commands above.
+- **"Bad Interpreter" error:** Ensure you are using PCLink v3.1.0+, which fixes compatibility issues with script line endings.
 
 #### ⚠️ Upgrading from v2.3.0 or earlier (Linux Only)
+
 If you have PCLink v2.3.0 or earlier installed, you **must** uninstall it before upgrading due to changes in the packaging system:
 
 ```bash
@@ -91,10 +97,12 @@ pip install -e ".[dev]"
 ### 1. Launch PCLink
 
 **From Installed Application:**
+
 - Windows: Search for "PCLink" in Start Menu
 - Linux: Run `pclink` from terminal or find it in your application menu
 
 **From Source:**
+
 ```bash
 python -m pclink
 ```
@@ -102,6 +110,7 @@ python -m pclink
 ### 2. Initial Setup
 
 On first launch, PCLink will:
+
 1. Generate a self-signed SSL certificate for secure communication
 2. Create configuration files in your app data directory
 3. Open the Web UI in your default browser at `https://localhost:38080`
@@ -111,6 +120,7 @@ On first launch, PCLink will:
 ### 3. Create Web UI Password
 
 The Web UI will prompt you to create a password (minimum 8 characters). This password:
+
 - Secures access to the Web UI dashboard
 - Enables the mobile API and discovery service
 - Is required for all future Web UI access
@@ -179,16 +189,19 @@ Configure PCLink through the Web UI Settings page:
 PCLink stores configuration in platform-specific locations:
 
 **Windows:**
+
 ```
 C:\Users\<username>\AppData\Local\PCLink\
 ```
 
 **Linux:**
+
 ```
 ~/.local/share/PCLink/
 ```
 
 **macOS:**
+
 ```
 ~/Library/Application Support/PCLink/
 ```
@@ -200,6 +213,7 @@ C:\Users\<username>\AppData\Local\PCLink\
 - **X11**: For full remote mouse and keyboard control on Linux, an X11-based session (like Cinnamon, XFCE, or GNOME on Xorg) is currently recommended.
 
 Files include:
+
 - `config.json` - Server settings
 - `devices.db` - Paired devices database
 - `cert.pem` / `key.pem` - SSL certificates
@@ -249,6 +263,7 @@ For production use, consider using a proper certificate.
 Because PCLink includes powerful features like remote shell access, mouse/keyboard simulation, and a dynamic extension system, it can occasionally be flagged by **Heuristic** (AI-based) Antivirus scanners (e.g., `Wacatac.B!ml` in Windows Defender).
 
 **These are False Positives.** PCLink is fully Open Source and contains no malicious code. To resolve this:
+
 1. **Use the Installer:** We recommend the `.exe` installer (InnoSetup) over the raw one-file executable, as it is much less prone to false flags.
 2. **Allow-list:** If your AV blocks the app, you can manually add the `PCLink.exe` file to your Antivirus exclusion list.
 3. **Verify:** Check the latest release's VirusTotal scan result (accessible via the badge in our main README).
@@ -267,10 +282,12 @@ If port 38080 is already in use:
 PCLink includes a crash recovery system called **Safe Mode**. If the server crashes during startup three times in a row (usually due to a buggy extension), it will automatically disable the extension system to allow the server to start successfully.
 
 **Signs of Safe Mode:**
-*   You see the message `"Safe Mode Active: Extensions disabled due to repeated crashes"` in the logs.
-*   The "Extensions" screen in the mobile app shows the system as disabled.
+
+- You see the message `"Safe Mode Active: Extensions disabled due to repeated crashes"` in the logs.
+- The "Extensions" screen in the mobile app shows the system as disabled.
 
 **How to Reset Safe Mode:**
+
 1.  Identify and remove the problematic extension from the `extensions/` folder.
 2.  Go to the PCLink Web UI → **Settings**.
 3.  Re-enable the **Enable extension system** toggle.
@@ -288,7 +305,7 @@ PCLink includes a crash recovery system called **Safe Mode**. If the server cras
 
 - **Issues**: Report bugs on [GitHub Issues](https://github.com/BYTEDz/PCLink/issues)
 - **Documentation**: Browse this wiki for detailed information
-- **Contact**: Email azhar@bytedz.xyz for support
+- **Contact**: Email azhar@bytedz.com for support
 
 ---
 
