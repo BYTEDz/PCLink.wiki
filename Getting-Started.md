@@ -305,7 +305,7 @@ PCLink includes a crash recovery system called **Safe Mode**. If the server cras
 
 - **Issues**: Report bugs on [GitHub Issues](https://github.com/BYTEDz/PCLink/issues)
 - **Documentation**: Browse this wiki for detailed information
-- **Contact**: Email azhar@bytedz.com for support
+- **Contact**: Email support@bytedz.com for support
 
 ---
 
