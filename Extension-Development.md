@@ -30,7 +30,7 @@ The manifest defines the extension's lifecycle, security requirements, and class
 name: network-guard # Internal ID (unique, kebab-case)
 display_name: "Network Guard" # User-facing label
 version: "1.0.0" # Extension version
-author: "PCLink Team" # Developer attribution
+author: "BYTEDz" # Developer attribution
 description: "Real-time firewall and monitor."
 category: "Security" # Classification (Security, Utility, Media, etc.)
 min_server_version: "3.5.0" # Minimum PCLink Server required
