@@ -4,31 +4,29 @@ A quick reference guide for PCLink developers and contributors.
 
 ## Project Structure
 
-```
 src/pclink/
 ├── __main__.py, main.py, launcher.py    # Entry points
 ├── headless.py                          # Headless/background mode
-├── api_server/                          # FastAPI REST API
-│   ├── api.py                          # Main routes & auth
-│   ├── discovery.py                    # Device pairing
-│   ├── file_browser.py                 # File operations
-│   ├── process_manager.py              # Process control
-│   ├── applications_router.py          # App discovery & launch
-│   ├── macro_router.py                 # Macro execution
-│   ├── extension_router.py             # Extension routing
-│   └── terminal.py                     # Shell access
-├── core/                               # Business logic
+├── api_server/                          # FastAPI Web Server
+│   ├── api.py                          # App factory & assembly
+│   ├── middleware.py                   # Auth & Security layers
+│   ├── ws_manager.py                   # WebSocket orchestration
+│   └── routers/                        # Modular API endpoints
+│       ├── pairing.py, devices.py      # Connection & Auth
+│       ├── file_browser.py, info.py    # Core features
+│       └── terminal.py, macro.py       # Advanced features
+├── services/                           # Business Logic Layer
+│   ├── discovery_service.py            # Local network discovery
+│   ├── transfer_service.py             # File upload/download logic
+│   └── input_service.py, etc.          # Hardware abstractions
+├── core/                               # System Core
 │   ├── controller.py                   # Main orchestrator
-│   ├── state.py                        # Global state management
-│   ├── extension_manager.py            # Extension orchestration
-│   ├── device_manager.py               # Connection tracking
-│   ├── constants.py                    # App configuration
-│   ├── system_tray.py                  # System tray integration
-│   └── utils.py, etc.                  # Utilities
-├── web_ui/                             # Web interface
-│   ├── router.py                       # Web UI router
-│   └── static/                         # HTML, CSS, JS files
-└── assets/                             # Icons & resources
+│   ├── state.py                        # Shared memory state
+│   ├── device_manager.py               # SQL persistence
+│   └── config.py, constants.py         # App configuration
+└── web_ui/                             # Built-in Web Dashboard
+    ├── router.py                       # Static file serving
+    └── static/                         # Frontend assets (Tailwind/JS)
 ```
 
 ## Key Components
@@ -173,9 +171,9 @@ python scripts/release.py --version 1.2.0
 
 ### Authentication
 
-- API key-based authentication (UUID)
-- Stored in device database
-- Required in `X-API-Key` header for all requests
+- **Per-Device Token-Auth** (UUID)
+- Managed via `middleware.py` and `devices.py`
+- Required in `X-API-Key` header for and REST requests
 
 ### Security
 
@@ -192,14 +190,12 @@ Located in platform-specific app data directory:
 - **`config.json`** → Server settings (port, auto-start, etc.)
 - **`devices.db`** → SQLite database of paired devices
 - **`cert.pem` / `key.pem`** → SSL certificates
-- **`api_key.txt`** → Main API key
 
 ### Default Settings
 
 - **Port**: 38080 (HTTPS)
 - **Auto-start**: Disabled by default
 - **Discovery**: Enabled after setup
-- **Insecure shell**: Disabled by default
 
 ## Key Classes
 

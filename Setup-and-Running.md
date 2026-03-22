@@ -4,7 +4,7 @@ Follow these instructions to get the PCLink server running on your local machine
 
 ### Prerequisites
 
--   **Python 3.8+**: Ensure you have a modern version of Python installed.
+-   **Python 3.12+**: Ensure you have a modern version of Python installed.
 -   **Pip**: Python's package installer.
 
 ### Installation

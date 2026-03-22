@@ -22,12 +22,21 @@ This directory contains the foundational logic and services that orchestrate the
 
 ### `src/pclink/api_server/`
 
-This is the heart of the remote control functionality. It's a **FastAPI** application that exposes all the necessary endpoints for the PCLink mobile app to interact with the host computer.
+This is the interface layer for remote control. It's a **FastAPI** application that exposes endpoints for mobile clients and the Web UI.
 
--   **`api.py`**: The main API module. It creates the `FastAPI` app instance, includes all the other routers, and defines top-level endpoints for pairing, authentication, and WebSocket connections.
--   **Router Files (`*_router.py`)**: The API is broken down into logical modules using FastAPI's `APIRouter`. Each file corresponds to a specific feature set (e.g., `file_browser.py`, `system_router.py`, `input_router.py`).
--   **`services.py`**: Contains utility functions and controllers (e.g., for mouse and keyboard input via `pynput`) that are used by the various API endpoints.
--   **`discovery.py`**: Implements the UDP broadcast service that allows mobile clients on the same network to automatically discover the PCLink server.
+-   **`api.py`**: The application assembly point. It initializes FastAPI, applies middleware, and merges the modular routers.
+-   **`middleware.py`**: Handles authentication (X-API-Key and Web Sessions), rate limiting, and security headers.
+-   **`routers/`**: Feature-specific API controllers. Each module (e.g., `file_browser.py`, `devices.py`) handles a specific domain.
+-   **`ws_manager.py`**: Orchestrates high-frequency WebSocket streams for real-time control and server-sent updates.
+
+### `src/pclink/services/`
+
+The business logic layer. Services here are platform-agnostic (mostly) and can be used by any part of the application.
+
+-   **`discovery_service.py`**: Handles UDP-based network presence and device discovery.
+-   **`transfer_service.py`**: Manages complex, stateful file operations like resumable chunked uploads.
+-   **`system_service.py`**: Abstracted OS-level interactions (Power, Volume, Processes).
+-   **`input_service.py`**: Orchestrates low-level HID simulation (Keyboard/Mouse) across platform drivers.
 
 For a complete breakdown of all available endpoints, please see the [API Endpoints](API-Endpoints) documentation.
 

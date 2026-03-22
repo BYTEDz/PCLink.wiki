@@ -217,7 +217,6 @@ Files include:
 - `config.json` - Server settings
 - `devices.db` - Paired devices database
 - `cert.pem` / `key.pem` - SSL certificates
-- `api_key.txt` - Main API key
 - `pclink.log` - Application logs
 
 ## Command Line Options

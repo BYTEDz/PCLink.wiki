@@ -4,7 +4,7 @@ This guide explains how to build **PCLink** from source for development and prod
 
 ## Prerequisites
 
-- **Python 3.8+**: Modern Python version required
+- **Python 3.12+**: Modern Python version required
 - **pip**: Python package manager
 - **Git**: For version control (development)
 - **virtualenv**: Recommended for isolated environments
@@ -108,11 +108,9 @@ pytest tests/integration/
 ### Code Quality Checks
 
 ```bash
-# Format code with black
-black src tests
-
-# Sort imports
-isort src tests
+# Format and lint code with ruff
+ruff check --fix src tests
+ruff format src tests
 
 # Run all pre-commit checks
 pre-commit run --all-files

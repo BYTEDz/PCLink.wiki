@@ -12,6 +12,7 @@ You can access it by opening a web browser and navigating to `https://localhost:
 -   **Device Management**: The "Devices" page lists all mobile devices that have been paired with the server. From here, you can see their last known IP address, platform, and last seen time, and you can revoke access for any device.
 -   **Server Settings**: A settings page allows you to configure basic server behavior, such as enabling/disabling auto-start with your operating system.
 -   **Live Logs**: A "Logs" tab provides a live view of the server's log file, which is useful for troubleshooting.
+-   **Security & Permissions**: The Web UI includes a robust [Security and Permissions](Security-and-Permissions) (RBAC) system for granular device-level authorization.
 
 ### User Flow
 
