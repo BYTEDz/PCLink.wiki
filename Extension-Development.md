@@ -1,10 +1,10 @@
-# 🔌 PCLink Extension Development Guide
+# PCLink Extension Development Guide
 
 PCLink Extensions allow you to extend the engine's capabilities without modifying the core server. They can expose REST APIs, serve Web UIs to the mobile client, and interface directly with host system hardware.
 
 ---
 
-## 🏗️ Technical Architecture
+## Technical Architecture
 
 Each extension is a self-contained module residing in the `extensions/` directory.
 
@@ -22,7 +22,7 @@ my-extension/
 
 ---
 
-## 🚀 The Manifest (`extension.yaml`)
+## The Manifest (`extension.yaml`)
 
 The manifest defines the extension's lifecycle, security requirements, and classification.
 
@@ -74,7 +74,7 @@ dashboard_widgets:
     refresh_ms: 1000 # Auto-refresh interval (0 to disable)
 ```
 
-### 📋 Manifest Field Reference
+### Manifest Field Reference
 
 | Field                     | Type   | Required | Description                                       |
 | :------------------------ | :----- | :------- | :------------------------------------------------ |
@@ -112,7 +112,7 @@ Available categories for the Marketplace:
 
 ---
 
-## 🐍 Python Implementation (`extension.py`)
+## Python Implementation (`extension.py`)
 
 Extensions must subclass `ExtensionBase`. PCLink provides a `router` and a `context` for system interaction.
 
@@ -149,7 +149,7 @@ class Extension(ExtensionBase):
 
 ---
 
-## 🎨 Web UI & Premium Theming
+## Web UI & Premium Theming
 
 PCLink provides a **Theme Sync SDK (v2.0)** that automatically synchronizes the extension's look and feel with the mobile app.
 
@@ -188,7 +188,7 @@ The SDK applies standard PCLink styling to native HTML elements:
 
 ---
 
-## 📚 Core Engine Libraries
+## Core Engine Libraries
 
 The following libraries are built into the PCLink binary and do not need to be bundled:
 
@@ -199,7 +199,7 @@ The following libraries are built into the PCLink binary and do not need to be b
 
 ---
 
-## 📦 Distribution & Testing
+## Distribution & Testing
 
 1. **Packaging**: Zip the extension folder. Ensure `extension.yaml` is at the root.
 2. **Development**: Use `$env:PCLINK_EXTENSIONS_PATH` to point the server to your source directory for hot-reloading.
