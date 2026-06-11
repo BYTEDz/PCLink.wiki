@@ -33,8 +33,8 @@ version: "1.0.0" # Extension version
 author: "BYTEDz" # Developer attribution
 description: "Real-time firewall and monitor."
 category: "Security" # Classification (Security, Utility, Media, etc.)
-min_server_version: "3.5.0" # Minimum PCLink Server required
-pclink_version: ">=3.5.0" # PCLink Engine version constraint
+min_server_version: "4.0.0" # Minimum PCLink Server required
+pclink_version: ">=4.0.0" # PCLink Engine version constraint
 entry_point: "extension.py" # Main Python logic file
 ui_entry: "templates/index.html" # Web UI entry point (Optional)
 icon: "icon.svg" # Extension icon (Optional)
@@ -84,7 +84,7 @@ dashboard_widgets:
 | `author`                  | String | **Yes**  | Developer or organization name.                   |
 | `description`             | String | **Yes**  | Short summary of capabilities.                    |
 | `entry_point`             | String | **Yes**  | Path to the main Python script.                   |
-| `pclink_version`          | String | **Yes**  | Engine constraint (e.g. `>=3.5.0`).               |
+| `pclink_version`          | String | **Yes**  | Engine constraint (e.g. `>=4.0.0`).               |
 | `category`                | String | No       | Marketplace category (Utility, Media, etc).       |
 | `min_server_version`      | String | No       | Server version check (default: `1.0.0`).          |
 | `icon`                    | String | No       | Path to SVG/PNG icon.                             |
@@ -203,4 +203,5 @@ The following libraries are built into the PCLink binary and do not need to be b
 
 1. **Packaging**: Zip the extension folder. Ensure `extension.yaml` is at the root.
 2. **Development**: Use `$env:PCLINK_EXTENSIONS_PATH` to point the server to your source directory for hot-reloading.
-3. **Validation**: Use the Mobile App's **Extension Console** to view real-time Python output and error traces.
+3. **Hot-Loading**: PCLink supports on-demand loading via the `extension_runtime_middleware`. If a request is made to an extension's API endpoint and the extension is not yet loaded (but its manifest exists in the `extensions/` folder), the server will attempt to load it automatically without requiring a restart.
+4. **Validation**: Use the Mobile App's **Extension Console** to view real-time Python output and error traces.

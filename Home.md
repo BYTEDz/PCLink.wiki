@@ -1,10 +1,12 @@
+# PCLink Server
+
 PCLink Server is a powerful, cross-platform Python application that allows you to securely control and manage your computer remotely (Windows and Linux). It acts as the backbone for the PCLink ecosystem, serving requests from companion mobile applications.
 
-The server is designed with a clear, two-part architecture:
+The server is designed with a modular, scalable architecture:
 
-1.  **API Backend**: A comprehensive FastAPI server that exposes a wide range of endpoints for remote control. This is the component that the mobile app communicates with to perform actions like moving the mouse, sending keyboard input, browsing files, and managing system processes. For a full list of capabilities, see the [API Endpoints](API-Endpoints) documentation.
+1.  **API Backend**: A comprehensive FastAPI server that exposes a wide range of endpoints for remote control. This allows the mobile app to perform actions like moving the mouse, sending keyboard input, browsing files, managing system processes, executing automated macros, and viewing real-time desktop streams. For a full list of capabilities, see the [API Endpoints](API-Endpoints) documentation.
 
-2.  **Web UI**: A simple, standalone web interface served locally on your machine. Its primary purpose is to guide you through a secure first-time setup, display a QR code for easy mobile device pairing, and provide a dashboard for managing the server and connected devices. Learn more about it on the [Web UI](Web-UI) page.
+2.  **Web UI**: A modern, responsive web interface served locally on your machine. Its primary purpose is to guide you through a secure first-time setup, display a QR code for easy mobile device pairing, and provide a comprehensive dashboard for managing the server, connected devices, and secure file-sharing links. Learn more about it on the [Web UI](Web-UI) page.
 
 This wiki provides detailed information about the server's design, setup process, and core components.
 

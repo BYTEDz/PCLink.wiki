@@ -1,25 +1,49 @@
 # Web UI
 
-The PCLink Web UI is a simple, self-contained web application served directly by the PCLink server. Its primary purpose is to provide a user-friendly interface for initial server setup, device pairing, and basic server management.
+The PCLink Web UI is a modern, responsive management interface served directly by the PCLink server. It provides a centralized control panel for server configuration, device pairing, and real-time system management.
 
-You can access it by opening a web browser and navigating to `https://localhost:38080` (or whichever port the server is running on).
+You can access it by opening a web browser and navigating to `https://localhost:38080` (or the port configured in your settings).
 
 ### Key Features
 
--   **Secure First-Time Setup**: The first time you run the server, the Web UI will guide you through creating a password. This password secures the web interface itself, preventing unauthorized local access. Once the password is set, the server activates its "secure mode," which enables the mobile API and the network discovery service.
--   **Dashboard**: After logging in, you are presented with a dashboard that shows the real-time status of the server, including whether the remote API is running, the server's local IP address and port, and the number of connected devices.
--   **Device Pairing**: The "Pairing" tab is the most important feature for connecting your mobile device. It displays a QR code containing all the necessary connection information. Simply scan this code with the PCLink mobile app to establish a secure connection instantly.
--   **Device Management**: The "Devices" page lists all mobile devices that have been paired with the server. From here, you can see their last known IP address, platform, and last seen time, and you can revoke access for any device.
--   **Server Settings**: A settings page allows you to configure basic server behavior, such as enabling/disabling auto-start with your operating system.
--   **Live Logs**: A "Logs" tab provides a live view of the server's log file, which is useful for troubleshooting.
--   **Security & Permissions**: The Web UI includes a robust [Security and Permissions](Security-and-Permissions) (RBAC) system for granular device-level authorization.
+-   **Secure First-Time Setup**: On the first launch, the Web UI guides you through creating a secure administrator password. This activates "secure mode," enabling the mobile API and network discovery services.
+-   **Centralized Dashboard**: A real-time overview of the server's health, local network identity (IP/Port), and the current status of connected devices.
+-   **Device Pairing & Management**: 
+    -   **Pairing**: Generates a secure QR code for instant mobile app connection.
+    -   **Management**: A dedicated "Devices" tab to monitor paired hardware, view platform details, and revoke access.
+-   **Advanced System Control**:
+    -   **Service Center**: Granular control over which server features (e.g., Terminal, File Browser) are active.
+    -   **System Diagnostics**: An interactive tool to analyze platform support for screen capture, display servers, and hardware encoders.
+    -   **Factory Reset**: A secure, local-only option to completely purge all server data and credentials.
+-   **File & Resource Management**:
+    -   **Phone File Explorer**: A mobile-optimized browser to manage files directly on connected devices.
+    -   **Share Links**: A management tab to create, track, and revoke secure, token-based share links for files, featuring live expiration countdowns.
+-   **Automation & Streaming**:
+    -   **Macro Dashboard**: A comprehensive editor to create, run, and manage automated task chains with JSON persistence.
+    -   **Desktop Streaming**: A real-time preview of the host desktop powered by the FerrumCast engine.
+-   **Developer & Support Tools**:
+    -   **Live Logs**: A real-time stream of server logs for debugging.
+    -   **Guide Tab**: A built-in quick-start guide with common CLI commands and setup tips.
+
+### Technical Architecture
+
+The Web UI has evolved from a static site to a dynamic, templated application to support complex features and better maintainability.
+
+#### Backend Rendering (Jinja2)
+The server uses the **Jinja2** templating engine to render pages dynamically. This allows for a consistent layout across the application while injecting real-time data into specific views.
+-   **Layouts**: Common elements like the sidebar and header are defined in `src/pclink/web_ui/templates/layout/`.
+-   **Tabs**: Each major feature (e.g., `macros.html`, `links_management.html`) is isolated in its own template within `src/pclink/web_ui/templates/tabs/`.
+-   **Modals**: Reusable UI components for confirmations, editors, and alerts are stored in `src/pclink/web_ui/templates/modals/`.
+
+#### Frontend Logic (Modular JS)
+The frontend has been modularized to prevent monolithic script files. Each feature is handled by a dedicated JavaScript module:
+-   **`core.js`**: The central orchestrator that handles authentication, session management, and global UI updates.
+-   **Feature Modules**: Dedicated files in `src/pclink/web_ui/static/js/` (e.g., `links.js`, `macros.js`, `devices.js`, `phone.js`) contain the logic specific to their respective tabs.
+-   **Styling**: A unified `style.css` provides a modern, dark-themed aesthetic with responsive design for various screen sizes.
 
 ### User Flow
 
-1.  **First Run**: On the first launch, the user visits `https://localhost:38080` and is presented with a setup screen (`auth.html`) to create a password of at least 8 characters.
-2.  **Login**: On subsequent launches, the user is presented with a login screen (`auth.html`) to enter the password they created. The server creates a secure session cookie to keep the user logged in.
-3.  **Dashboard Access**: After a successful login, the user is redirected to the main dashboard (`index.html`).
-4.  **Pairing**: The user navigates to the "Pairing" tab, generates a QR code, and scans it with their mobile device.
-5.  **Approve Request**: A modal pops up in the Web UI asking for confirmation to pair the new device. Approving it grants the device an API key and allows it to connect.
-
-The Web UI is built with plain HTML, CSS, and JavaScript, with the core logic contained in `src/pclink/web_ui/static/app.js` and `src/pclink/web_ui/static/auth.js`. It communicates with the server using the specific [API Endpoints](API-Endpoints) designed for it (e.g., `/auth/*`, `/server/*`, `/devices`, and `/pairing/approve`).
+1.  **Authentication**: The user logs in via `auth.html`. The server issues a secure session cookie to maintain the session.
+2.  **Navigation**: The user utilizes the sidebar to switch between different management tabs.
+3.  **Interaction**: When a user interacts with a feature (e.g., creating a share link), the corresponding JS module makes an asynchronous request to the [API Endpoints](API-Endpoints), and the UI is updated dynamically without a full page reload.
+4.  **Pairing**: The user navigates to the "Pairing" tab, scans the QR code with the mobile app, and approves the resulting pairing request via a confirmation modal.

@@ -4,29 +4,33 @@ A quick reference guide for PCLink developers and contributors.
 
 ## Project Structure
 
+```text
 src/pclink/
 ├── __main__.py, main.py, launcher.py    # Entry points
-├── headless.py                          # Headless/background mode
 ├── api_server/                          # FastAPI Web Server
 │   ├── api.py                          # App factory & assembly
 │   ├── middleware.py                   # Auth & Security layers
 │   ├── ws_manager.py                   # WebSocket orchestration
 │   └── routers/                        # Modular API endpoints
-│       ├── pairing.py, devices.py      # Connection & Auth
+│       ├── auth.py, pairing.py         # Connection & Auth
 │       ├── file_browser.py, info.py    # Core features
-│       └── terminal.py, macro.py       # Advanced features
+│       ├── system.py, processes.py     # System control
+│       └── desktop_streaming.py, etc.  # Advanced features
 ├── services/                           # Business Logic Layer
 │   ├── discovery_service.py            # Local network discovery
 │   ├── transfer_service.py             # File upload/download logic
-│   └── input_service.py, etc.          # Hardware abstractions
+│   ├── input_service.py                # Hardware abstractions
+│   └── desktop_streaming_service.py    # Screen capture engine
 ├── core/                               # System Core
-│   ├── controller.py                   # Main orchestrator
+│   ├── server_controller.py            # Lifecycle orchestrator
+│   ├── startup.py                      # Boot persistence
 │   ├── state.py                        # Shared memory state
 │   ├── device_manager.py               # SQL persistence
 │   └── config.py, constants.py         # App configuration
 └── web_ui/                             # Built-in Web Dashboard
-    ├── router.py                       # Static file serving
-    └── static/                         # Frontend assets (Tailwind/JS)
+    ├── router.py                       # Page routing
+    ├── templates/                      # Jinja2 HTML templates
+    └── static/                         # Modular JS & CSS assets
 ```
 
 ## Key Components
@@ -34,23 +38,23 @@ src/pclink/
 ### Application Modes
 
 - **Web Mode (Default)** → Web-based interface served at `https://localhost:38080`
-- **Headless Mode** → Background server with `HeadlessApp` and system tray
+- **Background Mode** → Server runs as a background process with system tray integration
 - **System Tray** → Cross-platform tray integration for quick access
 
 ### Core Flow
 
 1. **Entry Point** → `main.py` starts the application
-2. **Controller** → `controller.py` orchestrates server & services
-3. **API Server** → FastAPI handles mobile app requests
+2. **Lifecycle** → `server_controller.py` orchestrates server & services
+3. **API Server** → FastAPI handles mobile app and Web UI requests
 4. **State** → `state.py` manages devices and connections
-5. **Web UI** → Real-time updates via WebSocket connections
+5. **Web UI** → Dynamic pages rendered via Jinja2 and modular JS
 
 ### Essential Files
 
 - `main.py` → Startup and mode selection
-- `headless.py` → Headless application manager
-- `controller.py` → Central coordinator
-- `api.py` → REST API and authentication
+- `server_controller.py` → Central lifecycle coordinator
+- `startup.py` → Boot persistence manager
+- `api.py` → REST API and authentication assembly
 - `state.py` → Thread-safe device state management
 - `system_tray.py` → System tray integration
 
@@ -62,14 +66,8 @@ src/pclink/
 # Run as a module (recommended)
 python -m pclink
 
-# Direct execution
-python src/pclink/main.py
-
 # Headless/background mode
 python -m pclink --startup
-
-# Using convenience script
-python run_pclink.py
 ```
 
 ### Development
@@ -83,8 +81,6 @@ pre-commit install
 
 # Run tests
 pytest
-pytest tests/unit/
-pytest tests/integration/
 pytest --cov=src
 
 # Code formatting
@@ -113,9 +109,6 @@ python scripts/build.py --format installer
 # Linux packages (.deb and .rpm)
 python scripts/build.py --format nfpm
 
-# Install Fedora RPM
-sudo dnf install ./pclink-*.rpm
-
 # Python wheel distribution
 python scripts/build.py --format wheel
 
@@ -126,16 +119,16 @@ python scripts/build.py --debug
 python scripts/build.py --clean
 
 # Create release
-python scripts/release.py --version 1.2.0
+python scripts/release.py --version 4.3.0
 ```
 
 ## Architecture Patterns
 
-### MVC Pattern
+### Modular Architecture (Cortex)
 
 - **Model** → `state.py` (application state)
-- **View** → `web_ui/` (web interface)
-- **Controller** → `controller.py` (business logic)
+- **View** → `web_ui/` (Jinja2 templates & modular JS)
+- **Controller** → `services/` (business logic) & `routers/` (API handling)
 
 ### Singleton Pattern
 
@@ -152,28 +145,28 @@ python scripts/release.py --version 1.2.0
 ### Factory Pattern
 
 - Dynamic API router creation
-- Dialog creation based on context
+- Extension loading via `extension_manager.py`
 
 ## API Structure
 
 ### Main Routers
 
 - **`api.py`** → Core API, WebSockets, pairing
-- **`system_router.py`** → Power commands, volume control
-- **`info_router.py`** → System information (CPU, RAM, disk)
-- **`input_router.py`** → Keyboard and mouse input
-- **`media_router.py`** → Media playback control
-- **`utils_router.py`** → Clipboard, screenshots
-- **`file_browser.py`** → File system operations
-- **`process_manager.py`** → Process management
-- **`extension_router.py`** → Extension management
+- **`system.py`** → Power commands, volume control
+- **`info.py`** → System information (CPU, RAM, disk)
+- **`input.py`** → Keyboard and mouse input
+- **`media.py`** → Media playback control
+- **`file_browser.py`** → File system operations & secure sharing
+- **`processes.py`** → Process management
+- **`extensions.py`** → Extension management
 - **`terminal.py`** → WebSocket terminal access
+- **`desktop_streaming.py`** → Real-time screen preview
 
 ### Authentication
 
 - **Per-Device Token-Auth** (UUID)
-- Managed via `middleware.py` and `devices.py`
-- Required in `X-API-Key` header for and REST requests
+- Managed via `middleware.py` and `device_manager.py`
+- Required in `X-API-Key` header for all REST requests
 
 ### Security
 
@@ -187,7 +180,7 @@ python scripts/release.py --version 1.2.0
 
 Located in platform-specific app data directory:
 
-- **`config.json`** → Server settings (port, auto-start, etc.)
+- **`config.json`** → Server settings (port, auto-start, global service toggles)
 - **`devices.db`** → SQLite database of paired devices
 - **`cert.pem` / `key.pem`** → SSL certificates
 
@@ -199,35 +192,29 @@ Located in platform-specific app data directory:
 
 ## Key Classes
 
-### Controller (`core/controller.py`)
-
+### ServerController (`core/server_controller.py`)
 Central orchestrator managing:
 - Server lifecycle (start/stop/restart)
-- Device connections
-- Discovery service
-- Configuration changes
+- Coordination with system tray
+- API server initialization
 
-### State (`core/state.py`)
-
-Thread-safe state management:
-- Connected devices list
-- Server status
-- Real-time updates via WebSocket
+### StartupManager (`core/startup.py`)
+Handles boot persistence:
+- OS-specific auto-start registration
+- Pre-flight environment setup
 
 ### DeviceManager (`core/device_manager.py`)
-
 Device lifecycle management:
 - Registration and approval
 - API key generation
-- Connection tracking
+- Hardware ID banning
 - Device revocation
 
 ### ConfigManager (`core/config.py`)
-
 Configuration persistence:
 - Load/save settings
 - Default values
-- Platform-specific paths
+- Global service kill-switches
 
 ## Useful Links
 
@@ -241,28 +228,24 @@ Configuration persistence:
 ## Tips
 
 ### Debugging
-
 - Use `--debug` flag when building for console output
 - Check logs in app data directory (`pclink.log`)
 - Use browser DevTools for Web UI debugging
 - Enable verbose logging in `core/logging.py`
 
 ### Testing
-
 - Write tests for new features
 - Test on multiple platforms
 - Use pytest fixtures for common setup
 - Mock external dependencies
 
 ### Performance
-
 - Profile with `cProfile` for bottlenecks
 - Use async/await for I/O operations
 - Minimize WebSocket message frequency
 - Cache expensive computations
 
 ### Security
-
 - Never commit API keys or certificates
 - Validate all user input
 - Use parameterized SQL queries
