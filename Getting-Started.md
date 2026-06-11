@@ -19,7 +19,7 @@ Download the latest release for your platform from the [releases page](https://g
 The fastest way to install PCLink on any supported Linux distribution is using our automated script:
 
 ```bash
-curl -sSL https://get.pclink.dev | bash
+bash <(curl -fsSL https://raw.githubusercontent.com/BYTEDz/PCLink/main/install.sh)
 ```
 
 **Linux (Manual Package Installation):**
