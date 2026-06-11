@@ -8,7 +8,7 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 
 ---
 
-### 🌐 Core & Management
+### Core & Management
 *Handled by `auth.py`, `pairing.py`, `server.py`, and `info.py`*
 
 -   `WEBSOCKET /ws`: Primary socket for mobile clients (Mouse/Keyboard/Sensors).
@@ -22,7 +22,7 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 -   `GET /ui/pairing/list`: List all currently pending pairing requests.
 -   `GET /info/system`: Real-time CPU, RAM, and Battery stats.
 
-### 📱 Device Management
+### Device Management
 *Handled by `devices.py`*
 
 -   `GET /ui/devices`: List all connected and authorized devices.
@@ -34,7 +34,7 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 -   `GET /ui/devices/settings/defaults/permissions`: View the "New Device Policy".
 -   `POST /ui/devices/settings/defaults/permissions`: Update the default permission set for future pairings.
 
-### 📂 File Browser & Transfers
+### File Browser & Transfers
 *Handled by `file_browser.py`, `transfers.py`, and `phone_files.py`*
 
 -   `GET /files/browse`: List directories and drives.
@@ -48,13 +48,13 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 -   `POST /phone/files/.browse`: WebDAV-like browsing for connected mobile storage.
 -   `POST /transfers/cleanup/execute`: Manually trigger cleanup of stale transfer metadata.
 
-#### 🔗 Secure File Sharing (v4.3.0+)
+#### Secure File Sharing (v4.3.0+)
 -   `POST /files/share`: Create a secure share link (temporary or permanent).
 -   `GET /files/shares`: List active share links.
 -   `DELETE /files/shares/{share_token}`: Revoke a specific share token.
 -   `GET /files/download`: Download a file using a share token (bypasses API key requirement).
 
-### ⌨️ Input & Automation
+### Input & Automation
 *Handled by `input.py` and `macros.py`*
 
 -   `POST /input/keyboard`: Send text or key combinations (supports Meta, Super, and Menu keys).
@@ -65,7 +65,7 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 -   `PATCH /ui/macros/{macro_id}`: Edit an existing macro.
 -   `DELETE /ui/macros/{macro_id}`: Delete a macro.
 
-### 🖥️ System & Streaming
+### System & Streaming
 *Handled by `system.py`, `processes.py`, `terminal.py`, and `desktop_streaming.py`*
 
 -   `POST /system/power/{command}`: Power actions (`shutdown`, `reboot`, `lock`).
@@ -76,7 +76,7 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 -   `GET /ui/streaming/preview`: Real-time desktop streaming preview (FerrumCast).
 -   `POST /ui/streaming/config`: Configure streaming quality and encoder settings.
 
-### 🧩 Extensions & Services
+### Extensions & Services
 *Handled by `extensions.py` and `services_management.py`*
 
 -   `GET /api/extensions`: List and manage installed server extensions.
