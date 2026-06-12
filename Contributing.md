@@ -320,4 +320,4 @@ Contributors are credited in:
 
 ---
 
-🎉 Thank you for helping improve **PCLink**!
+Thank you for helping improve **PCLink**!

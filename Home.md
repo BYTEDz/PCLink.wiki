@@ -4,7 +4,7 @@ PCLink Server is a powerful, cross-platform Python application that allows you t
 
 The server is designed with a modular, scalable architecture:
 
-1.  **API Backend**: A comprehensive FastAPI server that exposes a wide range of endpoints for remote control. This allows the mobile app to perform actions like moving the mouse, sending keyboard input, browsing files, managing system processes, executing automated macros, and viewing real-time desktop streams. For a full list of capabilities, see the [API Endpoints](API-Endpoints) documentation.
+1.  **API Backend**: A comprehensive FastAPI server that exposes a wide range of endpoints for remote control. This allows the mobile app to perform actions like moving the mouse, sending keyboard input, browsing files, managing system processes, executing automated macros, and viewing real-time desktop streams (powered by the [`ferrumcast`](https://github.com/BYTEDz/ferrumcast) engine). For a full list of capabilities, see the [API Endpoints](API-Endpoints) documentation.
 
 2.  **Web UI**: A modern, responsive web interface served locally on your machine. Its primary purpose is to guide you through a secure first-time setup, display a QR code for easy mobile device pairing, and provide a comprehensive dashboard for managing the server, connected devices, and secure file-sharing links. Learn more about it on the [Web UI](Web-UI) page.
 

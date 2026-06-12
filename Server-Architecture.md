@@ -63,6 +63,24 @@ The web interface used for server setup and management.
     -   `style.css`: The global stylesheet.
     -   `js/`: A modular JavaScript architecture where each feature (e.g., `links.js`, `macros.js`, `devices.js`) has its own dedicated logic file, coordinated by `core.js`.
 
+### Screen Streaming Architecture
+
+PCLink integrates with **FerrumCast**, a high-performance Rust-based streaming daemon, to provide ultra-low latency screen capture and transmission. The integration is designed to separate the high-level control logic from the resource-intensive media processing.
+
+#### Integration Model
+The `pclink-server` incorporates the `ferrumcast` library during its build process, allowing it to manage the streaming engine as a tightly coupled but out-of-process component. This ensures that a crash in the media pipeline does not bring down the entire management server.
+
+#### Control vs. Data Plane
+The architecture follows a strict separation of concerns:
+- **Control Plane (PCLink Server)**: Handles authentication, session management, and user requests. It communicates with the FerrumCast engine via an optimized IPC signaling socket (UNIX Domain Sockets on Linux, Named Pipes on Windows).
+- **Data Plane (FerrumCast Engine)**: Manages the physical media pipelines using GStreamer. It handles GPU-accelerated capture (DXGI/PipeWire), hardware encoding (NVENC/QSV/VA-API), and network transmission (RTP/SRTP).
+
+#### Streaming Workflow
+1. **Request**: A mobile client requests a screen stream via the PCLink API.
+2. **Signaling**: `desktop_streaming_service.py` sends a `RESTART_PIPELINE` or `CONFIGURE_STREAM` JSON payload over the IPC socket to the FerrumCast daemon.
+3. **Execution**: FerrumCast orchestrates the GStreamer pipeline to capture the desktop and stream it directly to the client's IP address.
+4. **Monitoring**: The server monitors the engine's status and can force keyframes or stop the stream based on API commands.
+
 ### Entry Points
 
 -   **`__main__.py`**: Module entry point for running PCLink as a Python module (`python -m pclink`).

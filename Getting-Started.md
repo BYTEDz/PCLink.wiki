@@ -19,7 +19,7 @@ Download the latest release for your platform from the [releases page](https://g
 The fastest way to install PCLink on any supported Linux distribution is using our automated script:
 
 ```bash
-bash <(curl -fsSL https://raw.githubusercontent.com/BYTEDz/PCLink/main/install.sh)
+curl -sSL https://get.pclink.dev | bash
 ```
 
 **Linux (Manual Package Installation):**
@@ -27,7 +27,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/BYTEDz/PCLink/main/install.s
 - **Debian/Ubuntu/Mint**: Download and install the `.deb` package using `sudo dpkg -i`.
 - **Fedora/RHEL/CentOS**: Download and install the `.rpm` package using `sudo dnf install`.
 
-#### 📦 Managing RPM Packages (Fedora)
+#### Managing RPM Packages (Fedora)
 
 **Updating or Reinstalling:**
 If you try to install the _same_ version again, `dnf install` will do nothing. Use one of these methods instead:
@@ -46,7 +46,7 @@ If you try to install the _same_ version again, `dnf install` will do nothing. U
 - **Infinite Loading in GUI:** If you double-click the RPM file and the Software Center hangs, use the terminal commands above.
 - **"Bad Interpreter" error:** Ensure you are using PCLink v3.1.0+, which fixes compatibility issues with script line endings.
 
-#### ⚠️ Upgrading from v2.3.0 or earlier (Linux Only)
+#### Upgrading from v2.3.0 or earlier (Linux Only)
 
 If you have PCLink v2.3.0 or earlier installed, you **must** uninstall it before upgrading due to changes in the packaging system:
 
@@ -208,13 +208,13 @@ python -m pclink --help
 ### Certificate Warnings
 Self-signed certificates will trigger browser warnings. This is normal for local use. Click "Advanced" and "Proceed to localhost".
 
-### 🛡️ Security & Antivirus alerts
+### Security & Antivirus alerts
 Because PCLink includes powerful features like remote shell access and mouse/keyboard simulation, it can occasionally be flagged by heuristic Antivirus scanners. **These are False Positives.** PCLink is fully Open Source. To resolve this, use the official installer or add `PCLink.exe` to your exclusion list.
 
 ### Port Already in Use
 If port 38080 is already in use, change the server port in the Web UI Settings and restart the server.
 
-### 🛡️ Extensions Safe Mode
+### Extensions Safe Mode
 If the server crashes during startup three times in a row, it will automatically disable the extension system.
 **How to Reset:** Remove the problematic extension, go to Web UI → Settings, re-enable the extension system, and restart the server.
 
@@ -231,4 +231,4 @@ If the server crashes during startup three times in a row, it will automatically
 
 ---
 
-Welcome to PCLink! 🎉
+Welcome to PCLink!

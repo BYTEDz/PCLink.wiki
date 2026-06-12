@@ -22,7 +22,7 @@ The `StartupManager` handles the complexities of ensuring PCLink starts automati
 The `ConfigManager` provides a persistent way to manage user-configurable settings via a `config.json` file.
 
 -   **Storage**: Settings are stored in the user's platform-specific application data directory.
--   **Global Service Toggles**: A critical feature is the `services` configuration block, which allows administrators to globally enable or disable core features (e.g., Terminal, File Browser). These act as "kill-switches" that override individual device permissions.
+-   **Global Service Toggles**: A critical feature is the `services` configuration block, which allows administrators to globally enable or disable core features (e.g., Terminal, File Browser, Desktop Streaming). These act as "kill-switches" that override individual device permissions.
 -   **Key Settings**: Manages configurations such as the `server_port`, `auto_start` preferences, and security flags.
 
 ### `device_manager.py` - Device Persistence & Security

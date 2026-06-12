@@ -73,8 +73,12 @@ The PCLink API is a comprehensive set of endpoints built with **FastAPI** that a
 -   `GET /system/processes`: List active system processes with resource usage.
 -   `POST /system/processes/kill`: Terminate a process by PID.
 -   `WEBSOCKET /terminal/ws`: Full interactive shell (Requires Terminal Permission).
--   `GET /ui/streaming/preview`: Real-time desktop streaming preview (FerrumCast).
--   `POST /ui/streaming/config`: Configure streaming quality and encoder settings.
+-   `GET /ui/streaming/preview`: Real-time desktop streaming preview. This endpoint triggers the FerrumCast engine to begin capturing and streaming the desktop to the requesting client.
+-   `POST /ui/streaming/config`: Configure streaming parameters. This allows the administrator to tune the `ferrumcast` pipeline in real-time, including:
+    -   **Bitrate**: Adjust target kbps for network bandwidth optimization.
+    -   **Encoder**: Force a specific hardware encoder (e.g., NVENC, QSV, VA-API) or use `auto`.
+    -   **Resolution**: Scale the capture width/height to reduce latency.
+    -   **FPS**: Throttle the frame rate for lower-end devices.
 
 ### Extensions & Services
 *Handled by `extensions.py` and `services_management.py`*
